@@ -2,11 +2,11 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
 
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
-  --muted: #667085;
-  --accent: #635bff;
-  --border: #eaecf0;
+  --background: #fff;
+  --foreground: #17152b;
+  --muted: #77768a;
+  --accent: #695cff;
+  --border: #ecebf4;
 }
 
 * {
@@ -31,28 +31,17 @@ a {
   text-decoration: none;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-::selection {
-  background: #dedcff;
-  color: #29216b;
-}
-
 .container {
   width: min(1160px, calc(100% - 48px));
-  margin: 0 auto;
+  margin: auto;
 }
 
 .site-header {
-  height: 82px;
+  min-height: 78px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   border-bottom: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255,255,255,.9);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -61,9 +50,9 @@ button {
 
 .logo {
   font-family: "Manrope", sans-serif;
-  font-size: 27px;
+  font-size: 28px;
   font-weight: 800;
-  letter-spacing: -1.8px;
+  letter-spacing: -2px;
 }
 
 .logo span {
@@ -73,8 +62,8 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
-  color: #475467;
+  gap: 30px;
+  color: #55536a;
   font-size: 14px;
   font-weight: 600;
 }
@@ -85,24 +74,24 @@ button {
 
 .btn {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
-  padding: 14px 22px;
-  border-radius: 12px;
+  justify-content: center;
+  padding: 15px 23px;
+  border-radius: 13px;
   font-weight: 700;
   font-size: 14px;
-  transition: 0.2s ease;
+  transition: .25s ease;
 }
 
 .btn-primary {
-  background: #635bff;
+  background: linear-gradient(110deg,#675bff,#a04ce8);
   color: white;
-  box-shadow: 0 8px 22px rgba(99, 91, 255, 0.2);
+  box-shadow: 0 12px 30px #7662ff35;
 }
 
 .btn-primary:hover {
-  background: #5148eb;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 35px #7662ff45;
 }
 
 .btn-light {
@@ -111,78 +100,136 @@ button {
 }
 
 .hero {
-  padding: 112px 0 100px;
+  position: relative;
+  overflow: hidden;
+  padding: 105px 0 90px;
   text-align: center;
   background:
-    radial-gradient(circle at 50% 0%, #eeedff 0, transparent 45%),
-    #ffffff;
+    radial-gradient(ellipse at 15% 15%,#e7e3ff 0,transparent 35%),
+    radial-gradient(ellipse at 85% 10%,#ffe4f1 0,transparent 32%),
+    linear-gradient(180deg,#fcfbff,#fff);
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.hero::before {
+  width: 230px;
+  height: 230px;
+  left: -110px;
+  bottom: 10px;
+  background: linear-gradient(135deg,#a99cff,#e8dfff);
+  opacity: .35;
+}
+
+.hero::after {
+  width: 190px;
+  height: 190px;
+  right: -75px;
+  top: 30px;
+  background: linear-gradient(135deg,#ff9dcb,#ffdfed);
+  opacity: .4;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-label {
   display: inline-flex;
-  padding: 9px 15px;
-  border: 1px solid #e5e2ff;
+  padding: 10px 16px;
+  border: 1px solid #e2ddff;
   border-radius: 30px;
-  background: #f8f7ff;
-  color: #635bff;
-  font-size: 12px;
+  background: #ffffffb8;
+  color: #6856ed;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1.2px;
-  margin-bottom: 28px;
+  letter-spacing: 1.5px;
+  margin-bottom: 27px;
 }
 
 .hero h1 {
-  max-width: 850px;
-  margin: 0 auto;
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(42px, 7vw, 76px);
+  max-width: 900px;
+  margin: auto;
+  font-family: "Manrope",sans-serif;
+  font-size: clamp(43px,7vw,78px);
   line-height: 1.08;
   letter-spacing: -4px;
   font-weight: 800;
 }
 
 .gradient-text {
-  background: linear-gradient(100deg, #635bff, #9b59ed, #e05caa);
+  background: linear-gradient(100deg,#6257ff,#a34eea,#ed64a8);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
 }
 
 .hero p {
-  max-width: 630px;
-  margin: 25px auto 32px;
+  max-width: 650px;
+  margin: 25px auto 30px;
   color: var(--muted);
   font-size: 17px;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .hero-actions {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 13px;
+}
+
+/* Decorative technology showcase */
+
+.hero .container::after {
+  content: "SCANTY  /  TECHNOLOGY  /  INNOVATION";
+  display: block;
+  width: fit-content;
+  margin: 65px auto 0;
+  padding: 25px 45px;
+  border: 1px solid #ffffff;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 20% 30%,#ffffff80 0 3%,transparent 4%),
+    radial-gradient(circle at 80% 70%,#ffffff70 0 4%,transparent 5%),
+    linear-gradient(115deg,#6155f0,#9862e9 52%,#e77cb9);
+  box-shadow: 0 25px 65px #7861db35;
+  color: white;
+  font-family: "Manrope",sans-serif;
+  font-size: clamp(15px,3vw,25px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  transform: rotate(-1deg);
 }
 
 .section {
-  padding: 90px 0;
+  padding: 95px 0;
 }
 
 .section-heading {
-  max-width: 650px;
-  margin-bottom: 42px;
+  max-width: 700px;
+  margin-bottom: 45px;
 }
 
 .section-heading small {
   color: var(--accent);
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.7px;
   text-transform: uppercase;
 }
 
 .section-heading h2 {
   margin-top: 14px;
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(30px, 4vw, 46px);
+  font-family: "Manrope",sans-serif;
+  font-size: clamp(30px,4vw,47px);
   letter-spacing: -2px;
   line-height: 1.15;
 }
@@ -193,43 +240,84 @@ button {
   line-height: 1.8;
 }
 
+/* Project showcase */
+
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
 }
 
 .project-card {
-  padding: 27px;
-  min-height: 225px;
+  position: relative;
+  overflow: hidden;
+  padding: 0 25px 27px;
+  min-height: 340px;
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 23px;
   background: white;
-  transition: 0.25s ease;
+  transition: .3s ease;
 }
 
 .project-card:hover {
-  transform: translateY(-6px);
-  border-color: #c8c4ff;
-  box-shadow: 0 18px 45px rgba(16, 24, 40, 0.07);
+  transform: translateY(-8px);
+  box-shadow: 0 25px 55px #25204412;
+  border-color: #c9c1ff;
+}
+
+.project-card::before {
+  content: "";
+  display: block;
+  height: 145px;
+  margin: 0 -25px 24px;
+  background:
+    radial-gradient(circle at 75% 25%,#ffffff65 0 8%,transparent 9%),
+    radial-gradient(circle at 25% 80%,#ffffff40 0 12%,transparent 13%),
+    linear-gradient(135deg,#6458ef,#a36be8);
+}
+
+.project-card:nth-child(2)::before {
+  background:
+    radial-gradient(circle at 75% 25%,#ffffff65 0 8%,transparent 9%),
+    radial-gradient(circle at 25% 80%,#ffffff40 0 12%,transparent 13%),
+    linear-gradient(135deg,#ff8caa,#f6b66c);
+}
+
+.project-card:nth-child(3)::before {
+  background:
+    radial-gradient(circle at 75% 25%,#ffffff65 0 8%,transparent 9%),
+    radial-gradient(circle at 25% 80%,#ffffff40 0 12%,transparent 13%),
+    linear-gradient(135deg,#35bdb1,#4779db);
 }
 
 .project-icon {
-  width: 48px;
-  height: 48px;
+  width: 55px;
+  height: 55px;
   display: grid;
   place-items: center;
-  border-radius: 14px;
-  background: #f0efff;
-  color: #635bff;
-  font-size: 22px;
-  margin-bottom: 22px;
+  margin-top: -70px;
+  margin-bottom: 24px;
+  position: relative;
+  border: 3px solid white;
+  border-radius: 17px;
+  background: white;
+  box-shadow: 0 8px 22px #00000012;
+  font-size: 25px;
+}
+
+.project-card > p:first-of-type {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
 .project-card h3 {
-  font-family: "Manrope", sans-serif;
-  font-size: 19px;
-  margin-bottom: 9px;
+  font-family: "Manrope",sans-serif;
+  font-size: 20px;
+  margin-bottom: 10px;
 }
 
 .project-card p {
@@ -241,45 +329,63 @@ button {
 .project-link {
   display: inline-block;
   margin-top: 18px;
-  color: #635bff;
+  color: var(--accent);
   font-size: 13px;
   font-weight: 800;
 }
 
+.project-link:hover {
+  text-decoration: underline;
+}
+
+/* Services */
+
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 20px;
 }
 
 .service-card {
-  padding: 26px;
-  background: #f9fafb;
+  padding: 29px;
+  min-height: 175px;
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 19px;
+  background: linear-gradient(145deg,#fff,#faf9ff);
+  transition: .25s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px #29204b0d;
 }
 
 .service-card h3 {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  font-family: "Manrope",sans-serif;
   font-size: 18px;
 }
 
 .service-card p {
   color: var(--muted);
-  line-height: 1.7;
+  line-height: 1.75;
   font-size: 14px;
 }
 
 .cta-section {
-  padding: 70px 30px;
-  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 30px;
+  border-radius: 30px;
   text-align: center;
-  background: linear-gradient(120deg, #f0efff, #fff0f8);
+  background:
+    radial-gradient(circle at 10% 20%,#ffffff80,transparent 25%),
+    linear-gradient(120deg,#eeeaff,#ffeaf4);
 }
 
 .cta-section h2 {
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(30px, 4vw, 44px);
+  font-family: "Manrope",sans-serif;
+  font-size: clamp(30px,4vw,45px);
   letter-spacing: -2px;
 }
 
@@ -291,7 +397,7 @@ button {
 }
 
 .site-footer {
-  margin-top: 90px;
+  margin-top: 80px;
   padding: 35px 0;
   border-top: 1px solid var(--border);
   color: var(--muted);
@@ -306,10 +412,10 @@ button {
   flex-wrap: wrap;
 }
 
-@media (max-width: 800px) {
+@media(max-width:800px) {
   .project-grid,
   .services-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2,1fr);
   }
 
   .nav-links {
@@ -318,7 +424,7 @@ button {
   }
 
   .hero {
-    padding: 85px 0 75px;
+    padding: 80px 0 70px;
   }
 
   .hero h1 {
@@ -326,17 +432,17 @@ button {
   }
 }
 
-@media (max-width: 560px) {
+@media(max-width:560px) {
   .container {
-    width: min(100% - 32px, 1160px);
+    width: calc(100% - 32px);
   }
 
   .site-header {
-    height: 70px;
+    min-height: 68px;
   }
 
   .nav-links {
-    gap: 11px;
+    gap: 12px;
   }
 
   .nav-links a {
@@ -359,5 +465,11 @@ button {
 
   .section {
     padding: 65px 0;
+  }
+
+  .hero .container::after {
+    margin-top: 45px;
+    padding: 22px 18px;
+    font-size: 13px;
   }
 }
