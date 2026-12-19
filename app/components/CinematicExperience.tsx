@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 
 const scenes = [
   {
@@ -43,7 +43,7 @@ const atmosphere = [
   { r: 16, g: 10, b: 34, accent: [156, 121, 255] },
 ];
 
-const transitionKinds = ["split-left", "diagonal-zoom", "mosaic", "flip-sweep"];
+const transitionKinds = ["circle-expand", "vertical-split", "diagonal-zoom", "flip-sweep"];
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const smooth = (value: number) => value * value * (3 - 2 * value);
@@ -104,10 +104,16 @@ export default function CinematicExperience() {
       const cuts = Array.from(root.querySelectorAll<HTMLElement>(".cinematic-cut"));
       cuts.forEach((cut, index) => {
         const nextRect = sections[index + 1]?.getBoundingClientRect();
-        const progress = nextRect
-          ? clamp((viewport * .92 - nextRect.top) / Math.max(1, viewport * .72))
-          : 1;
-        cut.style.setProperty("--cut-progress", smooth(progress).toFixed(4));
+        // Keep each edit inside a compact viewport band. This prevents a sticky
+        // compositor from obscuring a whole product world while the user scrolls.
+        const start = viewport * .74;
+        const end = viewport * .22;
+        const progress = nextRect ? clamp((start - nextRect.top) / Math.max(1, start - end)) : 1;
+        const eased = smooth(progress);
+        const active = nextRect && nextRect.top <= start && nextRect.top >= end;
+        cut.style.setProperty("--cut-progress", eased.toFixed(4));
+        cut.style.setProperty("--cut-active", active ? "1" : "0");
+        cut.setAttribute("data-active", active ? "true" : "false");
       });
       frame = 0;
     };
@@ -157,7 +163,7 @@ export default function CinematicExperience() {
       </section>
 
       {scenes.map((scene, index) => (
-        <>
+        <Fragment key={`scene-${scene.key}`}>
           <div className={`cinematic-cut cinematic-cut-${transitionKinds[index]}`} aria-hidden="true">
             <div className="cinematic-cut-glitch" />
             {Array.from({ length: 8 }, (_, panelIndex) => <span className="cinematic-cut-panel" style={{ "--panel-index": panelIndex } as CSSProperties} key={panelIndex} />)}
@@ -185,7 +191,7 @@ export default function CinematicExperience() {
           </div>
           <div className="cinematic-scene-footer"><span>SCROLL TO NEXT WORLD</span><span>↓</span></div>
           </section>
-        </>
+        </Fragment>
       ))}
 
       <div className="cinematic-cut cinematic-cut-flip-sweep cinematic-cut-final" aria-hidden="true">
