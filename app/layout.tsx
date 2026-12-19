@@ -1,29 +1,54 @@
+
 import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://scanty-website.vercel.app"),
+  metadataBase: new URL("https://scanty-website.enzonic.dev"),
+
   title: {
     default: "SCANTY | Technology, Innovation & Digital Solutions",
     template: "%s | SCANTY",
   },
+
   description:
-    "SCANTY builds digital products, software, websites and technology solutions designed to move ideas forward.",
+    "SCANTY creates innovative digital products, software, websites, AI platforms and technology solutions.",
+
   applicationName: "SCANTY",
+
   keywords: [
     "SCANTY",
     "SCANTY technology",
+    "SCANTY HOST",
+    "SCANTY AI",
+    "SCANTY CUT",
+    "SCANTY RACE",
+    "SCANTY MARKET",
     "website development",
     "software development",
-    "digital solutions",
-    "web applications",
+    "digital innovation",
   ],
+
+  verification: {
+    google: "qVgpmBh860yB0FLNeBwK_uUQu6pQQC3gw-YH-6o1nog",
+  },
+
   openGraph: {
     title: "SCANTY | Ideas Into Digital Reality",
     description:
-      "Explore SCANTY products, technology projects and digital solutions.",
+      "Discover SCANTY technology projects, digital products, software and website development services.",
+    url: "https://scanty-website.enzonic.dev",
     siteName: "SCANTY",
     type: "website",
+    locale: "en_GH",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
 };
 
