@@ -155,6 +155,18 @@ export default function CinematicExperience() {
       <section className="cinematic-intro-screen" aria-labelledby="cinematic-intro-title">
         <div className="cinematic-scene-noise" />
         <div className="cinematic-intro-light" />
+        <div className="cinematic-intro-interface" aria-hidden="true">
+          <span className="intro-system-code">SYS / 01—04</span>
+          <span className="intro-system-state"><i /> ONLINE / 99.8%</span>
+          <span className="intro-coordinate">07° 14&apos; 32&quot; N<br />SCANTY CORE</span>
+          <span className="intro-crosshair intro-crosshair-a" />
+          <span className="intro-crosshair intro-crosshair-b" />
+          <span className="intro-orbit-ring intro-orbit-ring-a" />
+          <span className="intro-orbit-ring intro-orbit-ring-b" />
+          <span className="intro-scan-beam" />
+          <span className="intro-corner intro-corner-tl" />
+          <span className="intro-corner intro-corner-br" />
+        </div>
         <span className="cinematic-overline">SCANTY / INDEPENDENT DIGITAL STUDIO</span>
         <div className="cinematic-intro-mark">S<span>.</span></div>
         <h2 id="cinematic-intro-title">Ideas become<br /><span>worlds.</span></h2>
