@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 
 const projects = [
@@ -6,48 +7,24 @@ const projects = [
     name: "SCANTY HOST",
     category: "Cloud & Hosting",
     description:
-      "A platform for deploying, managing and hosting WhatsApp bots with a modern cloud infrastructure.",
-    href: "/projects",
+      "Deploy, manage and host WhatsApp bots through a modern cloud hosting platform.",
+    url: "https://scanty-host.vercel.app/",
   },
   {
-    icon: "🤖",
-    name: "SCANTY AI",
-    category: "Artificial Intelligence",
+    icon: "🎮",
+    name: "SCANTY FUN",
+    category: "Entertainment",
     description:
-      "An AI-powered learning platform designed to help students understand concepts and improve their studies.",
-    href: "/projects",
+      "Explore entertainment and interactive digital experiences from SCANTY.",
+    url: "https://scanty-fun.g819480.workers.dev/",
   },
   {
-    icon: "🎬",
-    name: "SCANTY CUT",
-    category: "Video Editing",
+    icon: "🛠️",
+    name: "SCANTY TOOLS",
+    category: "Digital Tools",
     description:
-      "A mobile-focused video editing experience built around creative tools and simple workflows.",
-    href: "/projects",
-  },
-  {
-    icon: "🏎️",
-    name: "SCANTY RACE",
-    category: "Gaming",
-    description:
-      "An exciting racing game experience featuring AI competitors and multiplayer rooms.",
-    href: "/projects",
-  },
-  {
-    icon: "🛍️",
-    name: "SCANTY MARKET",
-    category: "E-commerce",
-    description:
-      "A digital marketplace connecting sellers and customers through one shopping platform.",
-    href: "/projects",
-  },
-  {
-    icon: "💬",
-    name: "SCANTY WHATSAPP MANAGER",
-    category: "Communication Technology",
-    description:
-      "A platform designed to help users manage and access their WhatsApp conversations.",
-    href: "/projects",
+      "Discover useful digital tools and practical online utilities.",
+    url: "https://scanty-tools.g819480.workers.dev/",
   },
 ];
 
@@ -101,9 +78,10 @@ export default function Home() {
             </h1>
 
             <p>
-              SCANTY is a technology brand building digital products,
-              intelligent platforms, software and modern websites that help
-              people and businesses move forward.
+              SCANTY is an independent technology brand building
+              digital products, intelligent platforms, software
+              and modern websites that help people and businesses
+              move forward.
             </p>
 
             <div className="hero-actions">
@@ -122,10 +100,12 @@ export default function Home() {
           <div className="container">
             <div className="section-heading">
               <small>OUR DIGITAL WORLD</small>
-              <h2>Ideas become products. Products create possibilities.</h2>
+              <h2>
+                Ideas become products. Products create possibilities.
+              </h2>
               <p>
-                Discover the platforms and digital experiences being developed
-                under the SCANTY brand.
+                Explore our digital platforms, tools and
+                experiences built under the SCANTY brand.
               </p>
             </div>
 
@@ -136,14 +116,24 @@ export default function Home() {
 
                   <p>{project.category}</p>
                   <h3>{project.name}</h3>
-
                   <p>{project.description}</p>
 
-                  <Link href={project.href} className="project-link">
-                    Discover project →
-                  </Link>
+                  <a
+                    href={project.url}
+                    className="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit project ↗
+                  </a>
                 </article>
               ))}
+            </div>
+
+            <div style={{ textAlign: "center", marginTop: "35px" }}>
+              <Link href="/projects" className="btn btn-light">
+                View all projects →
+              </Link>
             </div>
           </div>
         </section>
@@ -154,8 +144,8 @@ export default function Home() {
               <small>WHAT WE DO</small>
               <h2>Technology built around your vision.</h2>
               <p>
-                Have an idea, business or project? SCANTY helps transform
-                concepts into practical digital experiences.
+                Have an idea, business or project? SCANTY helps
+                transform concepts into practical digital experiences.
               </p>
             </div>
 
@@ -174,10 +164,9 @@ export default function Home() {
           <div className="container">
             <div className="cta-section">
               <h2>Your idea deserves to exist.</h2>
-
               <p>
-                Let's create something meaningful. Bring your vision and
-                explore what we can build together.
+                Let's create something meaningful. Bring your vision
+                and explore what we can build together.
               </p>
 
               <Link href="/contact" className="btn btn-primary">
@@ -195,7 +184,8 @@ export default function Home() {
           </Link>
 
           <p>
-            © {new Date().getFullYear()} SCANTY. Built for what comes next.
+            © {new Date().getFullYear()} SCANTY.
+            Built for what comes next.
           </p>
 
           <p>Technology · Innovation · Digital Experiences</p>
