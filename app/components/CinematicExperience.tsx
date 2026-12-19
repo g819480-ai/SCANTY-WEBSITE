@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 const scenes = [
   {
@@ -42,6 +42,8 @@ const atmosphere = [
   { r: 16, g: 24, b: 58, accent: [109, 125, 255] },
   { r: 16, g: 10, b: 34, accent: [156, 121, 255] },
 ];
+
+const transitionKinds = ["split-left", "diagonal-zoom", "mosaic", "flip-sweep"];
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const smooth = (value: number) => value * value * (3 - 2 * value);
@@ -98,6 +100,15 @@ export default function CinematicExperience() {
         const reveal = smooth(Math.min(entry, exit));
         section.style.setProperty("--scene-reveal", reveal.toFixed(4));
       });
+
+      const cuts = Array.from(root.querySelectorAll<HTMLElement>(".cinematic-cut"));
+      cuts.forEach((cut, index) => {
+        const nextRect = sections[index + 1]?.getBoundingClientRect();
+        const progress = nextRect
+          ? clamp((viewport * .92 - nextRect.top) / Math.max(1, viewport * .72))
+          : 1;
+        cut.style.setProperty("--cut-progress", smooth(progress).toFixed(4));
+      });
       frame = 0;
     };
 
@@ -145,8 +156,13 @@ export default function CinematicExperience() {
         <a className="cinematic-scroll-cue" href="#scanty-host"><i /> ENTER THE SCANTY UNIVERSE</a>
       </section>
 
-      {scenes.map((scene) => (
-        <section className={`cinematic-product-scene scene-${scene.key}`} id={`scanty-${scene.key}`} key={scene.name}>
+      {scenes.map((scene, index) => (
+        <>
+          <div className={`cinematic-cut cinematic-cut-${transitionKinds[index]}`} aria-hidden="true">
+            <div className="cinematic-cut-glitch" />
+            {Array.from({ length: 8 }, (_, panelIndex) => <span className="cinematic-cut-panel" style={{ "--panel-index": panelIndex } as CSSProperties} key={panelIndex} />)}
+          </div>
+          <section className={`cinematic-product-scene scene-${scene.key}`} id={`scanty-${scene.key}`} key={scene.name}>
           <div className="cinematic-scene-noise" />
           <div className="cinematic-scene-light cinematic-scene-light-one" />
           <div className="cinematic-scene-light cinematic-scene-light-two" />
@@ -168,9 +184,14 @@ export default function CinematicExperience() {
             </div>
           </div>
           <div className="cinematic-scene-footer"><span>SCROLL TO NEXT WORLD</span><span>↓</span></div>
-        </section>
+          </section>
+        </>
       ))}
 
+      <div className="cinematic-cut cinematic-cut-flip-sweep cinematic-cut-final" aria-hidden="true">
+        <div className="cinematic-cut-glitch" />
+        {Array.from({ length: 8 }, (_, panelIndex) => <span className="cinematic-cut-panel" style={{ "--panel-index": panelIndex } as CSSProperties} key={panelIndex} />)}
+      </div>
       <section className="cinematic-final-screen" aria-labelledby="cinematic-final-title">
         <div className="cinematic-scene-noise" />
         <div className="cinematic-final-orb" />
