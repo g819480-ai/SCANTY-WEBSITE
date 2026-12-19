@@ -7,6 +7,7 @@ const projects = [
       "A platform for deploying, managing and hosting WhatsApp bots with an intuitive dashboard.",
     url: "https://scanty-host.vercel.app/",
     number: "01",
+    image: "/projects/scanty-host.jpg",
   },
   {
     name: "SCANTY FUN",
@@ -15,6 +16,7 @@ const projects = [
       "Explore the SCANTY FUN digital experience.",
     url: "https://scanty-fun.g819480.workers.dev/",
     number: "02",
+    image: "/projects/scanty-fun.jpg",
   },
   {
     name: "SCANTY TOOLS",
@@ -23,6 +25,7 @@ const projects = [
       "A collection of useful digital tools built under the SCANTY brand.",
     url: "https://scanty-tools.g819480.workers.dev/",
     number: "03",
+    image: "/projects/scanty-tools.jpg",
   },
 ];
 
@@ -46,6 +49,10 @@ export default function ProjectsPage() {
               <span className="project-category">
                 {project.category}
               </span>
+            </div>
+
+            <div className="projects-page-preview">
+              <img src={project.image} alt={`${project.name} product preview`} />
             </div>
 
             <h2>{project.name}</h2>

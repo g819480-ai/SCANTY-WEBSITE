@@ -9,6 +9,7 @@ const projects = [
     description: "Deploy, manage and host WhatsApp bots through a modern cloud hosting platform.",
     url: "https://scanty-host.vercel.app/",
     visual: "host",
+    image: "/projects/scanty-host.jpg",
     number: "01",
   },
   {
@@ -18,6 +19,7 @@ const projects = [
     description: "Explore entertainment and interactive digital experiences from SCANTY.",
     url: "https://scanty-fun.g819480.workers.dev/",
     visual: "fun",
+    image: "/projects/scanty-fun.jpg",
     number: "02",
   },
   {
@@ -27,6 +29,7 @@ const projects = [
     description: "Discover useful digital tools and practical online utilities.",
     url: "https://scanty-tools.g819480.workers.dev/",
     visual: "tools",
+    image: "/projects/scanty-tools.jpg",
     number: "03",
   },
 ];
@@ -123,10 +126,14 @@ export default function Home() {
               {projects.map((project) => (
                 <article className={`project-card project-${project.visual}`} key={project.name}>
                   <div className="project-art">
+                    <img
+                      className="project-preview"
+                      src={project.image}
+                      alt={`${project.name} product preview`}
+                    />
+                    <div className="project-art-overlay"></div>
                     <span className="project-number">{project.number} / 03</span>
-                    <div className="project-art-symbol">{project.icon}</div>
                     <span className="project-art-word">{project.name}</span>
-                    <span className="project-art-orb"></span>
                   </div>
                   <div className="project-card-body">
                     <p>{project.category}</p>
