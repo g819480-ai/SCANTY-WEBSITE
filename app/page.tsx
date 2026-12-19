@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import CinematicExperience from "./components/CinematicExperience";
 
 const projects = [
   {
@@ -69,6 +70,7 @@ export default function Home() {
       </header>
 
       <main>
+        <CinematicExperience />
         <section className="hero">
           <div className="container">
             <div className="hero-label">✦ INDEPENDENT TECHNOLOGY & DIGITAL INNOVATION</div>
