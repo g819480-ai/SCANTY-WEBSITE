@@ -2577,3 +2577,295 @@ main {
     transform: none;
   }
 }
+
+
+/* Stronger interactive visual layer */
+:root {
+  --electric-blue: #5e8fff;
+  --mesh-purple: #8b74f1;
+}
+
+.ambient-effects {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.ambient-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .28;
+  mix-blend-mode: multiply;
+}
+
+.ambient-effects::before,
+.ambient-effects::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 48vw;
+  height: 48vw;
+  max-width: 720px;
+  max-height: 720px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .17;
+  animation: mesh-float 18s ease-in-out infinite alternate;
+}
+
+.ambient-effects::before {
+  top: -22vw;
+  left: -14vw;
+  background: radial-gradient(circle, #8d76f1, transparent 67%);
+}
+
+.ambient-effects::after {
+  right: -18vw;
+  bottom: -26vw;
+  background: radial-gradient(circle, #5790ee, transparent 67%);
+  animation-delay: -8s;
+}
+
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.cursor-glow,
+.cursor-trail {
+  position: fixed;
+  display: block;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity .3s ease;
+}
+
+.cursor-glow {
+  width: 170px;
+  height: 170px;
+  background: radial-gradient(circle, #806fff2e 0, #806fff0e 42%, transparent 72%);
+  filter: blur(5px);
+}
+
+.cursor-trail {
+  width: 7px;
+  height: 7px;
+  background: #7565ee80;
+  box-shadow: 0 0 18px #7565ee80;
+}
+
+.cursor-trail-one { width: 11px; height: 11px; background: #6b8dfb70; }
+.cursor-trail-two { width: 8px; height: 8px; background: #a16fe970; }
+.cursor-trail-three { width: 5px; height: 5px; background: #e179b680; }
+
+body:has(.ambient-effects:hover) .cursor-glow,
+body:has(.ambient-effects:hover) .cursor-trail {
+  opacity: 1;
+}
+
+.hero,
+.about-hero,
+.contact-hero,
+.services-section,
+.about-build-section,
+.about-projects-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::after,
+.about-hero::after,
+.contact-hero::after,
+.services-section::after,
+.about-build-section::after,
+.about-projects-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 145%;
+  height: 1px;
+  top: 38%;
+  left: -22%;
+  background: linear-gradient(90deg, transparent, #8778f145, #62a1f13e, transparent);
+  box-shadow: 0 0 18px #8173ee55;
+  transform: rotate(-8deg) translateX(-30%);
+  animation: light-streak 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero::after { top: 62%; }
+.about-hero::after { top: 45%; animation-delay: -3s; }
+.contact-hero::after { top: 54%; animation-delay: -6s; }
+.services-section::after { top: 24%; }
+.about-build-section::after { top: 70%; animation-delay: -5s; }
+.about-projects-section::after { top: 35%; animation-delay: -2s; }
+
+.hero-showcase,
+.about-innovation-visual,
+.contact-hero-orb,
+.about-hero-orbit {
+  translate: 0 var(--parallax-y, 0px);
+  transition: translate .2s linear;
+}
+
+.glass-panel,
+.showcase-window,
+.floating-note,
+.contact-option-card,
+.about-value-card,
+.about-vision-card,
+.about-project-card {
+  backdrop-filter: blur(14px) saturate(1.08);
+  -webkit-backdrop-filter: blur(14px) saturate(1.08);
+}
+
+.showcase-window,
+.floating-note {
+  box-shadow: 0 30px 80px #42347b2b, inset 0 1px 0 #ffffffcc;
+}
+
+.magnetic-button {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+}
+
+.magnetic-button:hover,
+.magnetic-button:focus-visible {
+  transform: translate3d(var(--mag-x), var(--mag-y), 0) translateY(-3px);
+}
+
+.project-art,
+.projects-page-preview,
+.about-project-image {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.project-preview,
+.projects-page-preview img,
+.about-project-image img {
+  transform: translateZ(10px) scale(1.015);
+  transform-origin: center;
+}
+
+.project-card:hover .project-preview,
+.projects-page .project-card:hover .projects-page-preview img,
+.about-project-card:hover .about-project-image img {
+  transform: translateZ(20px) scale(1.08);
+}
+
+.project-art::before,
+.projects-page-preview::before,
+.about-project-image::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: -30%;
+  width: 22%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, #ffffff44, transparent);
+  transform: skewX(-18deg);
+  animation: image-sheen 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.about-project-image::before {
+  z-index: 2;
+}
+
+.about-project-image::after {
+  z-index: 3;
+}
+
+@keyframes mesh-float {
+  from { transform: translate3d(-3%, -2%, 0) scale(.92); }
+  to { transform: translate3d(8%, 7%, 0) scale(1.12); }
+}
+
+@keyframes light-streak {
+  0%, 100% { opacity: .1; transform: rotate(-8deg) translateX(-32%); }
+  42% { opacity: .72; }
+  65% { opacity: .18; transform: rotate(-8deg) translateX(32%); }
+}
+
+@keyframes image-sheen {
+  0%, 36% { left: -30%; opacity: 0; }
+  45% { opacity: 1; }
+  62%, 100% { left: 120%; opacity: 0; }
+}
+
+@media (pointer: coarse) {
+  .cursor-glow,
+  .cursor-trail {
+    display: none;
+  }
+
+  .ambient-particles {
+    opacity: .5;
+  }
+
+  .magnetic-button {
+    transform: none;
+  }
+
+  .magnetic-button:active {
+    transform: scale(.97);
+  }
+
+  .project-card:hover .project-preview,
+  .projects-page .project-card:hover .projects-page-preview img,
+  .about-project-card:hover .about-project-image img {
+    transform: translateZ(10px) scale(1.035);
+  }
+}
+
+@media (max-width: 560px) {
+  .ambient-effects::before,
+  .ambient-effects::after {
+    width: 82vw;
+    height: 82vw;
+    filter: blur(48px);
+    opacity: .12;
+  }
+
+  .hero::after,
+  .about-hero::after,
+  .contact-hero::after,
+  .services-section::after,
+  .about-build-section::after,
+  .about-projects-section::after {
+    animation-duration: 13s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-effects,
+  .hero::after,
+  .about-hero::after,
+  .contact-hero::after,
+  .services-section::after,
+  .about-build-section::after,
+  .about-projects-section::after,
+  .project-art::before,
+  .projects-page-preview::before,
+  .about-project-image::before {
+    display: none;
+  }
+
+  .hero-showcase,
+  .about-innovation-visual,
+  .contact-hero-orb,
+  .about-hero-orbit {
+    translate: none;
+  }
+}
