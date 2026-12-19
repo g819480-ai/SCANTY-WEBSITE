@@ -36,6 +36,17 @@ const scenes = [
   },
 ];
 
+const atmosphere = [
+  { r: 10, g: 24, b: 54, accent: [48, 142, 255] },
+  { r: 52, g: 15, b: 28, accent: [255, 96, 88] },
+  { r: 16, g: 24, b: 58, accent: [109, 125, 255] },
+  { r: 16, g: 10, b: 34, accent: [156, 121, 255] },
+];
+
+const clamp = (value: number) => Math.min(1, Math.max(0, value));
+const smooth = (value: number) => value * value * (3 - 2 * value);
+const mix = (a: number, b: number, amount: number) => Math.round(a + (b - a) * amount);
+
 export default function CinematicExperience() {
   const rootRef = useRef<HTMLElement>(null);
 
@@ -44,35 +55,86 @@ export default function CinematicExperience() {
     if (!root) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sections = Array.from(root.querySelectorAll<HTMLElement>(".cinematic-product-scene, .cinematic-intro-screen, .cinematic-final-screen"));
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.target.classList.toggle("is-active", entry.isIntersecting)),
-      { threshold: 0.28 },
-    );
-    sections.forEach((section) => observer.observe(section));
+    const sections = Array.from(root.querySelectorAll<HTMLElement>(".cinematic-intro-screen, .cinematic-product-scene, .cinematic-final-screen"));
+    const productSections = Array.from(root.querySelectorAll<HTMLElement>(".cinematic-product-scene"));
+    let frame = 0;
 
-    if (reducedMotion.matches) {
-      sections.forEach((section) => section.classList.add("is-active"));
-      return () => observer.disconnect();
-    }
+    const paint = () => {
+      const viewport = window.innerHeight;
+      const intro = sections[0]?.getBoundingClientRect();
+      const last = sections[sections.length - 1]?.getBoundingClientRect();
+      const totalProgress = last ? clamp((viewport - last.top) / Math.max(1, root.getBoundingClientRect().height)) : 0;
+      root.style.setProperty("--journey-progress", totalProgress.toFixed(4));
 
-    const handlePointer = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      const x = (event.clientX / window.innerWidth - .5) * 2;
-      const y = (event.clientY / window.innerHeight - .5) * 2;
-      root.style.setProperty("--scene-pointer-x", `${x.toFixed(3)}`);
-      root.style.setProperty("--scene-pointer-y", `${y.toFixed(3)}`);
+      let bestIndex = 0;
+      let bestDistance = Number.POSITIVE_INFINITY;
+      sections.forEach((section, index) => {
+        const rect = section.getBoundingClientRect();
+        const centerDistance = Math.abs(rect.top + rect.height / 2 - viewport / 2);
+        if (centerDistance < bestDistance) {
+          bestDistance = centerDistance;
+          bestIndex = index;
+        }
+        const focus = clamp(1 - Math.abs(rect.top) / Math.max(1, viewport * .82));
+        section.style.setProperty("--scene-focus", smooth(focus).toFixed(4));
+        section.style.setProperty("--scene-depth", `${(1 - smooth(focus)) * 36}px`);
+      });
+
+      const current = atmosphere[Math.min(bestIndex, atmosphere.length - 1)];
+      const next = atmosphere[Math.min(bestIndex + 1, atmosphere.length - 1)];
+      const transition = clamp((viewport - bestDistance * 1.35) / Math.max(1, viewport * .55));
+      const amount = smooth(transition * .72);
+      const bg = `rgb(${mix(current.r, next.r, amount)} ${mix(current.g, next.g, amount)} ${mix(current.b, next.b, amount)})`;
+      const accent = `rgb(${mix(current.accent[0], next.accent[0], amount)} ${mix(current.accent[1], next.accent[1], amount)} ${mix(current.accent[2], next.accent[2], amount)})`;
+      root.style.setProperty("--transition-bg", bg);
+      root.style.setProperty("--transition-accent", accent);
+      root.style.setProperty("--transition-amount", amount.toFixed(4));
+      root.style.setProperty("--active-scene", `${bestIndex}`);
+
+      productSections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const entry = clamp((viewport - rect.top) / Math.max(1, viewport * .72));
+        const exit = clamp((rect.bottom) / Math.max(1, viewport * .72));
+        const reveal = smooth(Math.min(entry, exit));
+        section.style.setProperty("--scene-reveal", reveal.toFixed(4));
+      });
+      frame = 0;
     };
 
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    };
+
+    if (reducedMotion.matches) {
+      sections.forEach((section) => {
+        section.classList.add("is-active");
+        section.style.setProperty("--scene-focus", "1");
+        section.style.setProperty("--scene-reveal", "1");
+      });
+      paint();
+      return () => { if (frame) window.cancelAnimationFrame(frame); };
+    }
+
+    paint();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    const handlePointer = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      root.style.setProperty("--scene-pointer-x", `${((event.clientX / window.innerWidth) - .5) * 2}`);
+      root.style.setProperty("--scene-pointer-y", `${((event.clientY / window.innerHeight) - .5) * 2}`);
+    };
     root.addEventListener("pointermove", handlePointer, { passive: true });
     return () => {
-      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
       root.removeEventListener("pointermove", handlePointer);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
     <section className="cinematic-stage cinematic-scene-stack" ref={rootRef} aria-label="SCANTY product scenes">
+      <div className="cinematic-transition-layer" aria-hidden="true"><span className="cinematic-transition-sweep" /></div>
       <section className="cinematic-intro-screen" aria-labelledby="cinematic-intro-title">
         <div className="cinematic-scene-noise" />
         <div className="cinematic-intro-light" />
@@ -84,7 +146,7 @@ export default function CinematicExperience() {
       </section>
 
       {scenes.map((scene) => (
-        <section className={`cinematic-product-scene scene-${scene.key}`} id={`scanty-${scene.key}`} key={scene.key}>
+        <section className={`cinematic-product-scene scene-${scene.key}`} id={`scanty-${scene.key}`} key={scene.name}>
           <div className="cinematic-scene-noise" />
           <div className="cinematic-scene-light cinematic-scene-light-one" />
           <div className="cinematic-scene-light cinematic-scene-light-two" />
@@ -95,18 +157,12 @@ export default function CinematicExperience() {
               <span className="cinematic-overline">{scene.eyebrow}</span>
               <h2>{scene.name}</h2>
               <p>{scene.description}</p>
-              <Link className="cinematic-product-button" href={scene.href} target="_blank" rel="noopener noreferrer">
-                Explore {scene.name} <span>↗</span>
-              </Link>
+              <Link className="cinematic-product-button" href={scene.href} target="_blank" rel="noopener noreferrer">Explore {scene.name} <span>↗</span></Link>
               <span className="cinematic-product-accent">{scene.accent}</span>
             </div>
             <div className="cinematic-product-visual">
               <div className="cinematic-product-halo" />
-              <div className="cinematic-product-image-wrap">
-                <img src={scene.image} alt={`${scene.name} product preview`} />
-                <span className="cinematic-image-glass" />
-                <span className="cinematic-image-caption">LIVE PRODUCT / {scene.index}</span>
-              </div>
+              <div className="cinematic-product-image-wrap"><img src={scene.image} alt={`${scene.name} product preview`} /><span className="cinematic-image-glass" /><span className="cinematic-image-caption">LIVE PRODUCT / {scene.index}</span></div>
               <div className="cinematic-floating-chip chip-a">SCANTY</div>
               <div className="cinematic-floating-chip chip-b">{scene.index} — {scene.key.toUpperCase()}</div>
             </div>

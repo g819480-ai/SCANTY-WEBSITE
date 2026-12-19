@@ -3569,3 +3569,141 @@ main {
   .cinematic-scene-footer { position: static; margin-top: 50px; transform: none; }
   .cinematic-final-mark, .cinematic-scene-lines, .cinematic-scene-noise, .cinematic-final-orb { display: none; }
 }
+
+/* Scroll-synchronized cinematic transitions */
+.cinematic-scene-stack {
+  position: relative;
+  isolation: isolate;
+  background: var(--transition-bg, #0e0b24);
+  transition: background .18s linear;
+}
+
+.cinematic-transition-layer {
+  position: sticky;
+  z-index: -1;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at calc(18% + var(--transition-amount) * 44%) 30%, color-mix(in srgb, var(--transition-accent, #735cff), transparent 66%), transparent 28rem),
+    radial-gradient(circle at calc(84% - var(--transition-amount) * 38%) 72%, color-mix(in srgb, var(--transition-accent, #735cff), transparent 76%), transparent 30rem),
+    var(--transition-bg, #0e0b24);
+  filter: saturate(1.18);
+  transition: background .22s linear;
+}
+
+.cinematic-transition-layer::before,
+.cinematic-transition-layer::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.28) 100%);
+}
+
+.cinematic-transition-layer::after {
+  opacity: .46;
+  background: linear-gradient(108deg, transparent 22%, color-mix(in srgb, var(--transition-accent, #735cff), transparent 72%) 48%, transparent 70%);
+  transform: translateX(calc((var(--transition-amount) - .5) * 120%)) rotate(-8deg);
+  transition: transform .32s ease-out, background .22s linear;
+}
+
+.cinematic-transition-sweep {
+  position: absolute;
+  z-index: 2;
+  top: -30%;
+  left: -35%;
+  width: 24%;
+  height: 170%;
+  opacity: calc(.12 + var(--transition-amount) * .42);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.62), transparent);
+  filter: blur(18px);
+  transform: translateX(calc(var(--transition-amount) * 620%)) rotate(15deg);
+  transition: transform .28s ease-out, opacity .25s linear;
+}
+
+.cinematic-intro-screen,
+.cinematic-product-scene,
+.cinematic-final-screen {
+  background: transparent !important;
+}
+
+.cinematic-intro-screen {
+  min-height: 112svh;
+  opacity: calc(1 - var(--scene-focus, 1) * .02);
+  transform: scale(calc(1 + (1 - var(--scene-focus, 1)) * .025));
+  transition: transform .35s ease-out;
+}
+
+.cinematic-intro-screen::after,
+.cinematic-product-scene::after,
+.cinematic-final-screen::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  opacity: calc((1 - var(--scene-focus, 0)) * .7);
+  background: linear-gradient(118deg, transparent 18%, color-mix(in srgb, var(--transition-accent, #735cff), transparent 78%) 46%, transparent 72%);
+  transform: translateX(calc((var(--scene-focus, 0) - .5) * -24%));
+  transition: opacity .2s linear, transform .3s ease-out;
+}
+
+.cinematic-product-scene {
+  min-height: 115svh;
+  margin-top: -15svh;
+  padding-top: calc(120px + 15svh);
+  transform: translateZ(0);
+}
+
+.cinematic-product-scene:first-of-type { margin-top: 0; }
+.cinematic-product-inner {
+  opacity: var(--scene-reveal, 1);
+  transform: translate3d(0, var(--scene-depth, 0px), 0) scale(calc(.965 + var(--scene-reveal, 1) * .035));
+  transition: opacity .2s linear, transform .28s ease-out;
+}
+
+.cinematic-product-copy,
+.cinematic-product-visual {
+  transform: translate3d(calc(var(--scene-pointer-x) * -12px), calc(var(--scene-pointer-y) * -8px), 0) translateZ(calc(var(--scene-reveal, 1) * 8px));
+}
+
+.cinematic-product-visual { transform: translate3d(calc(var(--scene-pointer-x) * 18px), calc(var(--scene-pointer-y) * 12px), 0) translateZ(calc(var(--scene-reveal, 1) * 16px)); }
+.cinematic-product-image-wrap { clip-path: inset(calc((1 - var(--scene-reveal, 1)) * 14%) calc((1 - var(--scene-reveal, 1)) * 9%) round 28px); transition: clip-path .28s ease-out; }
+.cinematic-product-halo { opacity: calc(.35 + var(--scene-reveal, 1) * .65); transform: rotate(-18deg) scaleY(calc(.58 + var(--scene-reveal, 1) * .06)); transition: opacity .25s linear, transform .3s ease-out; }
+
+.cinematic-product-scene::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: calc((1 - var(--scene-reveal, 1)) * .8);
+  background: radial-gradient(circle at 50% 50%, transparent 18%, rgba(8,6,25,.42) 82%);
+  transition: opacity .25s linear;
+}
+
+.cinematic-scene-footer { opacity: calc(.4 + var(--scene-reveal, 1) * .6); transition: opacity .22s linear; }
+.cinematic-final-screen { min-height: 112svh; margin-top: -15svh; padding-top: calc(110px + 15svh); }
+
+@supports not (color: color-mix(in srgb, white, black)) {
+  .cinematic-transition-layer { background: var(--transition-bg, #0e0b24); }
+  .cinematic-transition-layer::after, .cinematic-intro-screen::after, .cinematic-product-scene::after, .cinematic-final-screen::after { background: linear-gradient(108deg, transparent, rgba(132,111,255,.18), transparent); }
+}
+
+@media (max-width: 760px) {
+  .cinematic-transition-layer { margin-bottom: -100svh; }
+  .cinematic-product-scene { min-height: 112svh; margin-top: -12svh; padding-top: calc(110px + 12svh); }
+  .cinematic-final-screen { min-height: 110svh; margin-top: -12svh; padding-top: calc(90px + 12svh); }
+  .cinematic-product-inner, .cinematic-product-copy, .cinematic-product-visual { transform: translateZ(calc(var(--scene-reveal, 1) * 8px)); }
+  .cinematic-product-image-wrap { clip-path: inset(calc((1 - var(--scene-reveal, 1)) * 8%) calc((1 - var(--scene-reveal, 1)) * 5%) round 20px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-transition-layer { position: absolute; margin: 0; height: 100%; }
+  .cinematic-intro-screen, .cinematic-product-scene, .cinematic-final-screen { min-height: auto; margin-top: 0; padding-top: 90px; transform: none; }
+  .cinematic-product-inner, .cinematic-product-copy, .cinematic-product-visual { opacity: 1; transform: none; }
+  .cinematic-product-image-wrap { clip-path: none; }
+  .cinematic-transition-sweep { display: none; }
+}
