@@ -101,7 +101,7 @@ export default function CinematicExperience() {
           <span className="intro-corner intro-corner-br" />
         </div>
         <span className="cinematic-overline">SCANTY / INDEPENDENT DIGITAL STUDIO</span>
-        <div className="cinematic-intro-mark">S<span>.</span></div>
+        <div className="cinematic-intro-mark"><strong>SCANTY</strong><span>PROJECTS</span></div>
         <h2 id="cinematic-intro-title">Ideas become<br /><span>worlds.</span></h2>
         <p>Three products. Three atmospheres. One growing digital universe.</p>
         <a className="cinematic-scroll-cue" href="#scanty-host"><i /> ENTER THE SCANTY UNIVERSE</a>

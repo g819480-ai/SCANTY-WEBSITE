@@ -4003,3 +4003,36 @@ main {
   .cinematic-final-screen { overflow: hidden; }
   .cinematic-scene-lines { background-size: 48px 48px; }
 }
+
+
+/* SCANTY PROJECTS wordmark */
+.cinematic-intro-mark {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 38px 0 24px;
+  color: #f7f8ff;
+  font: 800 clamp(54px, 9vw, 112px)/.82 Manrope, sans-serif;
+  letter-spacing: -.075em;
+  text-shadow: 0 0 36px rgba(147, 166, 255, .45), 0 0 100px rgba(84, 237, 222, .14);
+}
+.cinematic-intro-mark strong { font: inherit; color: #f7f8ff; }
+.cinematic-intro-mark span {
+  display: block;
+  color: transparent;
+  background: linear-gradient(100deg, #b9adff, #8ee5dc);
+  background-clip: text;
+  -webkit-background-clip: text;
+  font: inherit;
+  letter-spacing: -.085em;
+}
+
+@media (max-width: 760px) {
+  .cinematic-intro-mark {
+    gap: 6px;
+    margin: 42px 0 32px;
+    font-size: clamp(43px, 14.5vw, 66px);
+    letter-spacing: -.065em;
+  }
+  .cinematic-intro-mark span { letter-spacing: -.075em; }
+}
