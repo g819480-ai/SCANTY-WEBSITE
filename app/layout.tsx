@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
+import InteractiveEffects from "./components/InteractiveEffects";
 
 const siteUrl = "https://scanty-website.enzonic.dev";
 
@@ -120,6 +121,7 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData),
           }}
         />
+        <InteractiveEffects />
         {children}
       </body>
     </html>

@@ -2332,3 +2332,248 @@ a {
     font-size: 150px;
   }
 }
+
+/* Global premium motion and ambient effects */
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 4% 24%, #8e7ff012 0, transparent 20%),
+    radial-gradient(circle at 96% 66%, #4b8cf50d 0, transparent 22%);
+}
+
+main {
+  animation: page-enter .55s ease both;
+}
+
+.site-header {
+  box-shadow: 0 1px 0 #e9e6f480;
+}
+
+.nav-links a {
+  position: relative;
+  padding: 8px 0;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #695cff, #a34eea);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(110deg, #ffffff00 25%, #ffffff55 50%, #ffffff00 75%);
+  transform: translateX(-120%);
+  transition: transform .55s ease;
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateX(120%);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(.98);
+}
+
+.btn-light:hover,
+.btn-light:focus-visible {
+  border-color: #c9c1ff;
+  box-shadow: 0 10px 24px #6257dc16;
+  transform: translateY(-2px);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  box-shadow: 0 14px 34px #7662ff52, 0 0 0 5px #7662ff12;
+}
+
+.js-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease var(--reveal-delay, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms);
+}
+
+.js-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card,
+.service-card,
+.contact-option-card,
+.about-value-card,
+.about-project-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.js-reveal[data-tilt-ready] {
+  position: relative;
+  background-image: radial-gradient(circle at var(--spot-x) var(--spot-y), #ffffffb8 0, transparent 30%);
+  transition: opacity .7s ease var(--reveal-delay, 0ms), transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.js-reveal[data-tilt-ready].is-visible {
+  transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(0);
+}
+
+.js-reveal[data-tilt-ready]:hover {
+  z-index: 2;
+  box-shadow: 0 22px 48px #34257018;
+}
+
+.project-preview,
+.projects-page-preview img,
+.about-project-image img {
+  transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .35s ease;
+}
+
+.project-card:hover .project-preview,
+.projects-page .project-card:hover .projects-page-preview img,
+.about-project-card:hover .about-project-image img {
+  filter: saturate(1.08) contrast(1.02);
+  transform: scale(1.055);
+}
+
+.contact-option-whatsapp,
+.about-value-card:nth-child(2),
+.about-project-card:nth-child(2) {
+  animation: soft-border-pulse 4.8s ease-in-out infinite;
+}
+
+.hero::before,
+.about-hero::before,
+.contact-hero::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: 18%;
+  right: -150px;
+  border-radius: 50%;
+  background: #8274ed18;
+  filter: blur(16px);
+  pointer-events: none;
+  animation: ambient-drift 12s ease-in-out infinite alternate;
+}
+
+.showcase-glow,
+.about-visual-glow {
+  animation: glow-breathe 5s ease-in-out infinite;
+}
+
+.hero-bottomline i {
+  animation: dot-pulse 2.4s ease-in-out infinite;
+}
+
+.hero-bottomline i:nth-of-type(2) {
+  animation-delay: .4s;
+}
+
+.hero-bottomline i:nth-of-type(3) {
+  animation-delay: .8s;
+}
+
+@keyframes page-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes soft-border-pulse {
+  0%, 100% { box-shadow: 0 10px 30px #2a205b08; }
+  50% { box-shadow: 0 15px 38px #695cff1c, 0 0 0 1px #9c8dff55; }
+}
+
+@keyframes ambient-drift {
+  from { transform: translate3d(-20px, -12px, 0) scale(.92); opacity: .65; }
+  to { transform: translate3d(8px, 18px, 0) scale(1.08); opacity: 1; }
+}
+
+@keyframes glow-breathe {
+  0%, 100% { opacity: .52; transform: scale(.96); }
+  50% { opacity: .78; transform: scale(1.04); }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: .45; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+@media (max-width: 560px) {
+  .js-reveal[data-tilt-ready].is-visible {
+    transform: translateY(0);
+  }
+
+  .js-reveal[data-tilt-ready]:hover {
+    transform: translateY(-3px);
+  }
+
+  .contact-option-whatsapp,
+  .about-value-card:nth-child(2),
+  .about-project-card:nth-child(2) {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  main {
+    animation: none;
+  }
+
+  .js-reveal,
+  .js-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
