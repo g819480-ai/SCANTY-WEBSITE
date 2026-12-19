@@ -2869,3 +2869,244 @@ body:has(.ambient-effects:hover) .cursor-trail {
     translate: none;
   }
 }
+:root {
+  --glass-white: rgba(255, 255, 255, .58);
+  --glass-soft: rgba(255, 255, 255, .42);
+  --glass-strong: rgba(255, 255, 255, .72);
+  --glass-border: rgba(255, 255, 255, .72);
+  --glass-shadow: 0 24px 70px rgba(79, 66, 155, .16);
+  --glass-ink: #19172d;
+  --glass-muted: #5f6078;
+}
+
+html {
+  background: #f2efff;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(162, 142, 255, .2), transparent 24rem),
+    radial-gradient(circle at 92% 12%, rgba(255, 174, 214, .2), transparent 25rem),
+    linear-gradient(135deg, #f9f8ff 0%, #f2f5ff 44%, #fff6fb 100%);
+  color: var(--glass-ink);
+}
+
+body::before {
+  opacity: .7;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(141, 120, 250, .13), transparent 19rem),
+    radial-gradient(circle at 78% 31%, rgba(74, 148, 255, .11), transparent 22rem),
+    radial-gradient(circle at 50% 88%, rgba(255, 126, 190, .1), transparent 21rem);
+  filter: blur(24px);
+}
+
+.site-header {
+  min-height: 76px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-top-color: transparent;
+  border-radius: 0 0 22px 22px;
+  background: rgba(255,255,255,.46);
+  box-shadow: 0 12px 34px rgba(83, 70, 150, .08), inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter: blur(24px) saturate(1.35);
+  -webkit-backdrop-filter: blur(24px) saturate(1.35);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(110deg, rgba(255,255,255,.45), transparent 30%, rgba(255,255,255,.2) 72%, transparent);
+  opacity: .6;
+}
+
+.site-header .footer-inner { position: relative; z-index: 1; }
+.logo { text-shadow: 0 5px 20px rgba(105,92,255,.14); }
+.nav-links a { color: #4d4b67; }
+.nav-links a:hover, .nav-links a:focus-visible { color: #675bff; }
+
+.hero,
+.contact-hero,
+.about-hero,
+.projects-page,
+.contact-page,
+.about-page,
+.site-footer {
+  background: transparent;
+}
+
+.hero,
+.about-hero,
+.contact-hero {
+  padding-top: 118px;
+  padding-bottom: 105px;
+}
+
+.hero-label,
+.contact-kicker,
+.about-kicker,
+.eyebrow {
+  border-color: rgba(255,255,255,.78);
+  background: rgba(255,255,255,.46);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 10px 24px rgba(99,83,180,.07);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+}
+
+.hero h1,
+.contact-hero h1,
+.about-hero h1,
+.projects-page h1,
+.section-heading h2,
+.contact-section-heading h2,
+.about-section-heading h2 {
+  text-shadow: 0 12px 34px rgba(82,67,153,.1);
+}
+
+.hero p,
+.section-heading p,
+.contact-hero p,
+.contact-section-heading p,
+.about-section-heading p { color: var(--glass-muted); }
+
+.btn {
+  border: 1px solid rgba(255,255,255,.74);
+  box-shadow: 0 12px 26px rgba(85, 72, 163, .12), inset 0 1px 0 rgba(255,255,255,.75);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+}
+
+.btn-primary {
+  background: linear-gradient(115deg, rgba(102,88,244,.95), rgba(160,78,232,.85) 58%, rgba(235,102,170,.82));
+  box-shadow: 0 18px 36px rgba(104,85,220,.26), inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+.btn-light {
+  background: rgba(255,255,255,.54);
+  border-color: rgba(255,255,255,.86);
+  color: #4b4866;
+}
+
+.hero-showcase {
+  filter: drop-shadow(0 24px 50px rgba(92,75,170,.1));
+}
+
+.showcase-window,
+.floating-note,
+.project-card,
+.service-card,
+.contact-option-card,
+.about-value-card,
+.about-capability,
+.about-vision-card,
+.about-project-card,
+.cta-section,
+.contact-cta,
+.about-cta {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(135deg, rgba(255,255,255,.68), rgba(255,255,255,.34));
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,.92), inset 0 -1px 0 rgba(255,255,255,.24);
+  backdrop-filter: blur(24px) saturate(1.3);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+}
+
+.showcase-window::before,
+.floating-note::before,
+.project-card::before,
+.service-card::before,
+.contact-option-card::before,
+.about-value-card::before,
+.about-capability::before,
+.about-project-card::before,
+.cta-section::before,
+.contact-cta::before,
+.about-cta::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,.42), transparent 24%, transparent 66%, rgba(255,255,255,.2));
+  opacity: .72;
+  mix-blend-mode: screen;
+}
+
+.showcase-window { background: linear-gradient(135deg, rgba(255,255,255,.67), rgba(247,244,255,.38)); }
+.showcase-topbar, .showcase-sidebar { background: rgba(255,255,255,.3); border-color: rgba(255,255,255,.45); }
+.floating-note { animation: glass-float 6.5s ease-in-out infinite; }
+.note-right { animation-delay: -2.6s; }
+
+.project-card,
+.service-card,
+.contact-option-card,
+.about-value-card,
+.about-project-card { transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+.project-card:hover,
+.service-card:hover,
+.contact-option-card:hover,
+.about-value-card:hover,
+.about-project-card:hover { border-color: rgba(183,170,255,.88); box-shadow: 0 28px 72px rgba(79,66,155,.2), inset 0 1px 0 rgba(255,255,255,.95); }
+
+.project-art,
+.projects-page-preview,
+.about-project-image { border-bottom: 1px solid rgba(255,255,255,.55); }
+.project-card-body, .projects-grid .project-card > h2, .projects-grid .project-card > p, .projects-grid .project-card > .project-link { position: relative; z-index: 4; }
+.project-card-body { background: rgba(255,255,255,.16); }
+.project-card-body > p:nth-of-type(2), .projects-grid .project-card > p, .service-card p, .contact-option-card h2, .about-value-card p { color: var(--glass-muted); }
+
+.services-section,
+.about-build-section,
+.about-projects-section,
+.contact-options-section,
+.contact-cta-section,
+.about-values-section,
+.about-vision-section { background: transparent; }
+
+.cta-section,
+.contact-cta,
+.about-cta { isolation: isolate; background: linear-gradient(120deg, rgba(223,217,255,.56), rgba(255,226,241,.44)); }
+.cta-section::after,
+.contact-cta::after,
+.about-cta::after { z-index: -1; opacity: .38; filter: blur(22px); }
+
+.about-innovation-visual,
+.contact-hero-orb,
+.about-hero-orbit { filter: drop-shadow(0 20px 38px rgba(100,83,204,.16)); }
+.about-visual-core,
+.about-visual-chip { background: rgba(255,255,255,.45); border-color: rgba(255,255,255,.78); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 18px 38px rgba(81,66,156,.12); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+
+.site-footer { border-top-color: rgba(255,255,255,.7); background: rgba(255,255,255,.22); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+
+@supports not ((backdrop-filter: blur(1px))) {
+  .site-header, .hero-label, .contact-kicker, .about-kicker, .eyebrow, .btn,
+  .showcase-window, .floating-note, .project-card, .service-card, .contact-option-card,
+  .about-value-card, .about-capability, .about-vision-card, .about-project-card,
+  .cta-section, .contact-cta, .about-cta { background: rgba(255,255,255,.9); }
+}
+
+@keyframes glass-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+
+@media (pointer: coarse) {
+  .project-card:active,
+  .service-card:active,
+  .contact-option-card:active,
+  .about-value-card:active,
+  .about-project-card:active { transform: translateY(-3px) scale(.992); }
+  .floating-note { animation-duration: 9s; }
+}
+
+@media (max-width: 560px) {
+  .hero, .about-hero, .contact-hero { padding-top: 84px; padding-bottom: 78px; }
+  .site-header { border-radius: 0 0 17px 17px; }
+  .showcase-window, .project-card, .service-card, .contact-option-card, .about-value-card, .about-project-card, .cta-section, .contact-cta, .about-cta { border-radius: 20px; }
+  .ambient-effects::before, .ambient-effects::after { opacity: .24; filter: blur(48px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-note { animation: none; }
+}
