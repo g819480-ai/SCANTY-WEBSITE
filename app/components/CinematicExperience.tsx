@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const scenes = [
   {
@@ -38,6 +38,31 @@ const scenes = [
 
 export default function CinematicExperience() {
   const rootRef = useRef<HTMLElement>(null);
+  const [ghanaClock, setGhanaClock] = useState({ time: "--:--:--", date: "SYNCING" });
+
+  useEffect(() => {
+    const updateGhanaClock = () => {
+      const now = new Date();
+      const time = new Intl.DateTimeFormat("en-GH", {
+        timeZone: "Africa/Accra",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23",
+      }).format(now);
+      const date = new Intl.DateTimeFormat("en-GH", {
+        timeZone: "Africa/Accra",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      }).format(now).toUpperCase();
+      setGhanaClock({ time, date });
+    };
+
+    updateGhanaClock();
+    const timer = window.setInterval(updateGhanaClock, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -61,6 +86,11 @@ export default function CinematicExperience() {
         <div className="cinematic-intro-interface" aria-hidden="true">
           <span className="intro-system-code">SYS / 01—04</span>
           <span className="intro-system-state"><i /> ONLINE / 99.8%</span>
+          <span className="intro-ghana-clock" aria-label="Current time in Ghana">
+            <small>GHANA / ACCRA</small>
+            <strong>{ghanaClock.time}</strong>
+            <em>{ghanaClock.date} · GMT +00:00</em>
+          </span>
           <span className="intro-coordinate">07° 14&apos; 32&quot; N<br />SCANTY CORE</span>
           <span className="intro-crosshair intro-crosshair-a" />
           <span className="intro-crosshair intro-crosshair-b" />
